@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard - Attention Monitor</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #4af; font-size: 36px; margin-bottom: 5px; }
+        .header p { color: #aaa; }
+        .dashboard { max-width: 1400px; margin: 0 auto; }
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4af 0%, #06f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label { font-size: 14px; color: #aaa; margin-top: 5px; }
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .student-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .student-name { font-size: 18px; font-weight: bold; color: #4af; }
+        .online-indicator, .offline-indicator {
+            width: 10px; height: 10px; border-radius: 50%;
+        }
+        .online-indicator { background: #0f0; box-shadow: 0 0 10px #0f0; }
+        .offline-indicator { background: #666; }
+        .student-score {
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+        }
+        .score-excellent { color: #0f0; }
+        .score-good { color: #8f8; }
+        .score-fair { color: #fc0; }
+        .score-poor { color: #f55; }
+        .student-details { font-size: 12px; color: #aaa; }
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+        .chart-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        .chart-title { color: #4af; font-size: 20px; margin-bottom: 15px; }
+        canvas { max-width: 100%; height: 300px; }
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, #4af 0%, #06f 100%); color: #fff; }
+        .btn-success { background: linear-gradient(135deg, #0f0 0%, #0a0 100%); color: #fff; }
+        .btn-secondary { background: rgba(255, 255, 255, 0.1); color: #fff; }
+        .no-students {
+            text-align: center;
+            padding: 40px;
+            color: #aaa;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>👨‍🏫 Teacher Dashboard</h1>
+        <p>Real-Time Attention Monitoring</p>
+    </div>
+
+    <div class="dashboard">
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-value" id="activeStudents">0</div>
+                <div class="stat-label">Active Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avgAttention">--</div>
+                <div class="stat-label">Average Attention</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="attentiveCount">0</div>
+                <div class="stat-label">Attentive</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="distractedCount">0</div>
+                <div class="stat-label">Distracted</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-title">📈 Attention Trends (Last 60 seconds)</div>
+            <canvas id="attentionChart"></canvas>
+        </div>
+
+        <div id="studentsContainer" class="students-grid">
+            <div class="no-students">No students online yet. Students will appear here when they connect.</div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-success" onclick="exportReport()">📊 Export Report</button>
+            <button class="btn-primary" onclick="refreshData()">🔄 Refresh</button>
+            <button class="btn-secondary" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script>
+        const socket = io();
+        let studentsData = {};
+        let chartData = {};
+        let chart = null;
+
+        socket.on('connect', () => {
+            socket.emit('join', {username: 'teacher', role: 'teacher'});
+        });
+
+        socket.on('attention_result', (data) => {
+            updateStudentData(data);
+        });
+
+        socket.on('student_joined', (data) => {
+            studentsData[data.username] = {online: true, score: 0, details: {}};
+            updateDisplay();
+        });
+
+        socket.on('student_left', (data) => {
+            if (studentsData[data.username]) {
+                studentsData[data.username].online = false;
+            }
+            updateDisplay();
+        });
+
+        function updateStudentData(data) {
+            if (!studentsData[data.username]) {
+                studentsData[data.username] = {online: true, score: 0, details: {}};
+            }
+            studentsData[data.username].score = data.score;
+            studentsData[data.username].details = data.details;
+            studentsData[data.username].online = true;
+
+            if (!chartData[data.username]) chartData[data.username] = [];
+            chartData[data.username].push({ time: new Date(), score: data.score });
+            if (chartData[data.username].length > 60) chartData[data.username].shift();
+
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const onlineStudents = Object.values(studentsData).filter(s => s.online);
+            document.getElementById('activeStudents').textContent = onlineStudents.length;
+
+            if (onlineStudents.length > 0) {
+                const avgScore = onlineStudents.reduce((sum, s) => sum + s.score, 0) / onlineStudents.length;
+                document.getElementById('avgAttention').textContent = Math.round(avgScore * 100) + '%';
+                document.getElementById('attentiveCount').textContent = onlineStudents.filter(s => s.score >= 0.7).length;
+                document.getElementById('distractedCount').textContent = onlineStudents.filter(s => s.score < 0.4).length;
+            } else {
+                document.getElementById('avgAttention').textContent = '--';
+                document.getElementById('attentiveCount').textContent = '0';
+                document.getElementById('distractedCount').textContent = '0';
+            }
+
+            const container = document.getElementById('studentsContainer');
+            container.innerHTML = '';
+            if (Object.keys(studentsData).length === 0) {
+                container.innerHTML = '<div class="no-students">No students online yet.</div>';
+            } else {
+                for (const [username, data] of Object.entries(studentsData)) {
+                    container.appendChild(createStudentCard(username, data));
+                }
+            }
+            updateChart();
+        }
+
+        function createStudentCard(username, data) {
+            const card = document.createElement('div');
+            card.className = 'student-card';
+            const scorePercent = Math.round(data.score * 100);
+            let scoreClass = 'score-poor';
+            if (data.score >= 0.7) scoreClass = 'score-excellent';
+            else if (data.score >= 0.5) scoreClass = 'score-good';
+            else if (data.score >= 0.4) scoreClass = 'score-fair';
+            card.innerHTML = `
+                <div class="student-header">
+                    <div class="student-name">${username}</div>
+                    <div class="${data.online ? 'online-indicator' : 'offline-indicator'}"></div>
+                </div>
+                <div class="student-score ${scoreClass}">${scorePercent}%</div>
+                <div class="student-details">
+                    <div class="detail-item"><span>Status:</span><span>${data.details.status || 'Unknown'}</span></div>
+                    <div class="detail-item"><span>Head Yaw:</span><span>${data.details.yaw || '--'}°</span></div>
+                    <div class="detail-item"><span>Head Pitch:</span><span>${data.details.pitch || '--'}°</span></div>
+                    <div class="detail-item"><span>Gaze Offset:</span><span>${data.details.gaze_offset || '--'}</span></div>
+                </div>`;
+            return card;
+        }
+
+        function updateChart() {
+            const ctx = document.getElementById('attentionChart').getContext('2d');
+            if (chart) chart.destroy();
+            const datasets = [];
+            const colors = ['#4af', '#0f0', '#fc0', '#f0f', '#0ff'];
+            let colorIndex = 0;
+            for (const [username, data] of Object.entries(chartData)) {
+                if (data.length > 0) {
+                    datasets.push({
+                        label: username,
+                        data: data.map(d => ({x: d.time, y: d.score * 100})),
+                        borderColor: colors[colorIndex % colors.length],
+                        backgroundColor: 'transparent',
+                        tension: 0.4
+                    });
+                    colorIndex++;
+                }
+            }
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: { datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { type: 'time', time: { unit: 'second' }, ticks: { color: '#aaa' } },
+                        y: { min: 0, max: 100, ticks: { color: '#aaa' } }
+                    },
+                    plugins: { legend: { labels: { color: '#fff' } } }
+                }
+            });
+        }
+
+        // ✅ Fixed button methods — all are safe GET calls
+        function refreshData() {
+            fetch('/api/summary')
+                .then(r => r.json())
+                .then(data => console.log('Summary:', data))
+                .catch(err => console.error('Error refreshing data:', err));
+        }
+
+        function exportReport() {
+            window.location.href = '/api/export'; // GET route for CSV
+        }
+
+        function logout() {
+            window.location.href = '/logout'; // GET route for logout
+        }
+
+        setInterval(refreshData, 5000);
+    </script>
+</body>
+</html>

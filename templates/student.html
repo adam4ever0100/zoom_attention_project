@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student View - Attention Monitor</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #4af; font-size: 32px; margin-bottom: 5px; }
+        .header p { color: #aaa; }
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .video-panel, .stats-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #videoElement { width: 100%; border-radius: 10px; background: #000; }
+        .attention-score {
+            font-size: 72px; font-weight: bold;
+            background: linear-gradient(135deg, #4af 0%, #06f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .status-attentive { background: rgba(0,255,100,0.2); color: #0f0; }
+        .status-partial { background: rgba(255,200,0,0.2); color: #fc0; }
+        .status-distracted { background: rgba(255,50,50,0.2); color: #f55; }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            margin: 5px 0;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+        }
+        .controls { display: flex; gap: 10px; margin-top: 15px; }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, #4af 0%, #06f 100%); color: #fff; }
+        .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
+        .connection-status { text-align: center; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; }
+        .connected { background: rgba(0,255,100,0.2); color: #0f0; }
+        .disconnected { background: rgba(255,50,50,0.2); color: #f55; }
+        @media (max-width: 768px) { .main-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>👁️ Student View</h1>
+        <p>Welcome, <strong>{{ username }}</strong></p>
+    </div>
+
+    <div class="main-container">
+        <div class="video-panel">
+            <h2>📹 Your Webcam</h2>
+            <div id="connectionStatus" class="connection-status disconnected">⚠️ Connecting...</div>
+            <video id="videoElement" autoplay playsinline></video>
+            <div class="controls">
+                <button class="btn-primary" onclick="startCamera()">Start Camera</button>
+                <button class="btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="stats-panel">
+            <h2>📊 Attention Metrics</h2>
+            <div class="attention-score" id="attentionScore">--</div>
+            <div class="status-badge status-partial" id="statusBadge">Initializing...</div>
+
+            <div class="detail-row"><span>Head Yaw:</span><span id="yaw">--°</span></div>
+            <div class="detail-row"><span>Head Pitch:</span><span id="pitch">--°</span></div>
+            <div class="detail-row"><span>Gaze Offset:</span><span id="gazeOffset">--</span></div>
+            <div class="detail-row"><span>Samples Sent:</span><span id="sampleCount">0</span></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+        const username = "{{ username }}";
+        let videoStream = null;
+        let isStreaming = false;
+        let sampleCount = 0;
+
+        socket.on('connect', () => {
+            document.getElementById('connectionStatus').className = 'connection-status connected';
+            document.getElementById('connectionStatus').textContent = '✅ Connected';
+            socket.emit('join', {username: username, role: 'student'});
+        });
+        socket.on('disconnect', () => {
+            document.getElementById('connectionStatus').className = 'connection-status disconnected';
+            document.getElementById('connectionStatus').textContent = '⚠️ Disconnected';
+        });
+        socket.on('attention_result', (data) => {
+            if (data.username === username) updateDisplay(data);
+        });
+
+        function updateDisplay(data) {
+            const score = (data.score * 100).toFixed(0);
+            document.getElementById('attentionScore').textContent = score + '%';
+            document.getElementById('yaw').textContent = data.details.yaw + '°';
+            document.getElementById('pitch').textContent = data.details.pitch + '°';
+            document.getElementById('gazeOffset').textContent = data.details.gaze_offset;
+            const badge = document.getElementById('statusBadge');
+            badge.textContent = data.details.status;
+            if (data.score >= 0.7) badge.className = 'status-badge status-attentive';
+            else if (data.score >= 0.4) badge.className = 'status-badge status-partial';
+            else badge.className = 'status-badge status-distracted';
+        }
+
+        async function startCamera() {
+            try {
+                videoStream = await navigator.mediaDevices.getUserMedia({ video: {width: 640, height: 480} });
+                document.getElementById('videoElement').srcObject = videoStream;
+                isStreaming = true;
+                captureAndSend();
+            } catch (err) {
+                alert('Camera access denied: ' + err.message);
+            }
+        }
+
+        function captureAndSend() {
+            if (!isStreaming) return;
+            const video = document.getElementById('videoElement');
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+            canvas.toBlob((blob) => {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    socket.emit('frame', { username: username, frame: reader.result });
+                    sampleCount++;
+                    document.getElementById('sampleCount').textContent = sampleCount;
+                };
+                reader.readAsDataURL(blob);
+            }, 'image/jpeg', 0.8);
+            setTimeout(captureAndSend, 1000);
+        }
+
+        function logout() {
+            if (videoStream) videoStream.getTracks().forEach(t => t.stop());
+            window.location.href = '/logout';
+        }
+    </script>
+</body>
+</html>
