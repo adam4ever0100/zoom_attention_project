@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoom Meeting - Attention Monitor</title>
+
+    <!-- Zoom Meeting SDK CSS -->
+    <link type="text/css" rel="stylesheet" href="https://source.zoom.us/2.18.0/css/bootstrap.css" />
+    <link type="text/css" rel="stylesheet" href="https://source.zoom.us/2.18.0/css/react-select.css" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            font-family: Arial, sans-serif;
+        }
+
+        #zmmtg-root {
+            display: block;
+        }
+
+        #meeting-container {
+            width: 100%;
+            height: 100vh;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            z-index: 9999;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-screen h2 {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .loading-screen p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .error-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        .error-screen h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .error-screen p {
+            font-size: 16px;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .error-screen button {
+            padding: 12px 30px;
+            background: white;
+            color: #f5576c;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .error-screen button:hover {
+            transform: scale(1.05);
+        }
+
+        .attention-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            z-index: 10000;
+            display: none;
+            min-width: 200px;
+        }
+
+        .attention-indicator.show {
+            display: block;
+        }
+
+        .attention-score {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .attention-status {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <h2>Initializing Zoom Meeting...</h2>
+        <p>Please wait while we connect you</p>
+    </div>
+
+    <div class="error-screen" id="errorScreen">
+        <h2>⚠️ Unable to Join Meeting</h2>
+        <p id="errorMessage"></p>
+        <button onclick="window.location.href='/join_meeting'">← Back to Join Page</button>
+    </div>
+
+    <div class="attention-indicator" id="attentionIndicator">
+        <div class="attention-score" id="attentionScore">--</div>
+        <div class="attention-status">Attention Score</div>
+    </div>
+
+    <!-- Zoom Meeting SDK will render here -->
+    <div id="zmmtg-root"></div>
+
+    <!-- Zoom Meeting SDK JavaScript -->
+    <script src="https://source.zoom.us/2.18.0/lib/vendor/react.min.js"></script>
+    <script src="https://source.zoom.us/2.18.0/lib/vendor/react-dom.min.js"></script>
+    <script src="https://source.zoom.us/2.18.0/lib/vendor/redux.min.js"></script>
+    <script src="https://source.zoom.us/2.18.0/lib/vendor/redux-thunk.min.js"></script>
+    <script src="https://source.zoom.us/2.18.0/lib/vendor/lodash.min.js"></script>
+    <script src="https://source.zoom.us/zoom-meeting-2.18.0.min.js"></script>
+
+    <script>
+        console.log('Starting Zoom Web SDK integration...');
+
+        // Get Zoom Meeting SDK
+        const ZoomMtg = window.ZoomMtg;
+
+        // IMPORTANT: Configure to use web SDK, not desktop app
+        ZoomMtg.setZoomJSLib('https://source.zoom.us/2.18.0/lib', '/av');
+        ZoomMtg.preLoadWasm();
+        ZoomMtg.prepareWebSDK();
+
+        // Prevent opening desktop app
+        ZoomMtg.i18n.load('en-US');
+        ZoomMtg.i18n.reload('en-US');
+
+        // Get meeting config from session storage
+        const meetingConfig = JSON.parse(sessionStorage.getItem('meetingConfig'));
+
+        if (!meetingConfig) {
+            showError('No meeting configuration found. Please return to the join page and try again.');
+        } else {
+            console.log('Meeting config loaded:', {
+                meetingNumber: meetingConfig.meetingNumber,
+                userName: meetingConfig.userName,
+                role: meetingConfig.role
+            });
+            joinMeeting(meetingConfig);
+        }
+
+        async function requestPermissions() {
+            try {
+                console.log('🎥 Requesting camera and microphone permissions...');
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: true
+                });
+                console.log('✅ Permissions granted!');
+                // Stop the test stream
+                stream.getTracks().forEach(track => track.stop());
+                return true;
+            } catch (err) {
+                console.error('❌ Permission denied:', err);
+                document.getElementById('loadingScreen').style.display = 'none';
+                alert('⚠️ Camera and Microphone Access Required\n\nPlease allow access to your camera and microphone to join the meeting.\n\nClick the camera icon in your browser address bar to grant permissions, then refresh and try again.');
+                return false;
+            }
+        }
+
+        async function joinMeeting(config) {
+            console.log('Initializing Zoom SDK...');
+
+            // Request permissions first
+            const hasPermissions = await requestPermissions();
+            if (!hasPermissions) {
+                return;
+            }
+
+            ZoomMtg.init({
+                leaveUrl: '/join_meeting',
+                disableInvite: true,
+                disableCallOut: false,
+                disableRecord: true,
+                disableJoinAudio: false,
+                audioPanelAlwaysOpen: true,
+                showMeetingHeader: true,
+                disablePreview: false,
+                isSupportAV: true,
+                isSupportChat: true,
+                isSupportQA: false,
+                isSupportPolling: false,
+                isSupportBreakout: false,
+                screenShare: false,
+                rwcBackup: '',
+                videoDrag: true,
+                sharingMode: 'fit',
+                videoHeader: true,
+                isLockBottom: false,
+                isSupportNonverbal: true,
+                isShowJoiningErrorDialog: true,
+                inviteUrlFormat: '',
+                loginWindow: {
+                    width: 400,
+                    height: 380
+                },
+                meetingInfo: [
+                    'topic',
+                    'host',
+                    'mn',
+                    'pwd',
+                    'telPwd',
+                    'invite',
+                    'participant',
+                    'dc'
+                ],
+                success: function(success) {
+                    console.log('✅ Zoom SDK initialized successfully', success);
+
+                    // Now join the meeting
+                    ZoomMtg.join({
+                        sdkKey: config.sdkKey,
+                        signature: config.signature,
+                        meetingNumber: config.meetingNumber,
+                        userName: config.userName,
+                        userEmail: config.userEmail || '',
+                        passWord: config.passWord || '',
+                        tk: '',
+                        success: function(joinSuccess) {
+                            console.log('✅ Successfully joined meeting', joinSuccess);
+
+                            // Hide loading screen
+                            document.getElementById('loadingScreen').style.display = 'none';
+
+                            // Start attention monitoring after 3 seconds
+                            setTimeout(() => {
+                                startAttentionMonitoring(config.userName);
+                            }, 3000);
+                        },
+                        error: function(joinError) {
+                            console.error('❌ Failed to join meeting', joinError);
+                            showError('Failed to join meeting: ' + (joinError.reason || joinError.errorMessage || 'Unknown error'));
+                        }
+                    });
+                },
+                error: function(initError) {
+                    console.error('❌ Failed to initialize Zoom SDK', initError);
+                    showError('Failed to initialize Zoom: ' + (initError.reason || initError.errorMessage || 'Unknown error'));
+                }
+            });
+        }
+
+        function startAttentionMonitoring(userName) {
+            console.log('🎯 Starting attention monitoring for:', userName);
+
+            // Show attention indicator
+            document.getElementById('attentionIndicator').classList.add('show');
+
+            // Try to find video element
+            let attempts = 0;
+            const maxAttempts = 10;
+
+            const findVideoInterval = setInterval(() => {
+                attempts++;
+
+                // Look for video elements
+                const videoElements = document.querySelectorAll('video');
+                console.log(`Attempt ${attempts}: Found ${videoElements.length} video elements`);
+
+                if (videoElements.length > 0) {
+                    clearInterval(findVideoInterval);
+
+                    // Use the first video element (should be your own video)
+                    const videoElement = videoElements[0];
+                    console.log('✅ Video element found, starting frame capture');
+
+                    captureFrames(videoElement, userName);
+                } else if (attempts >= maxAttempts) {
+                    clearInterval(findVideoInterval);
+                    console.warn('⚠️ Could not find video element after', maxAttempts, 'attempts');
+                }
+            }, 1000);
+        }
+
+        function captureFrames(videoElement, userName) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = 640;
+            canvas.height = 480;
+
+            console.log('📸 Starting frame capture...');
+
+            // Capture and send frames every 2 seconds
+            setInterval(() => {
+                if (videoElement.readyState >= 2) {
+                    try {
+                        // Draw video frame to canvas
+                        ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+
+                        // Convert to base64
+                        const imageData = canvas.toDataURL('image/jpeg', 0.7);
+
+                        // Send to backend for attention analysis
+                        sendFrameToBackend(imageData, userName);
+                    } catch (error) {
+                        console.error('Error capturing frame:', error);
+                    }
+                }
+            }, 2000); // Every 2 seconds
+        }
+
+        function sendFrameToBackend(imageData, userName) {
+            fetch('/process_frame', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    frame: imageData,
+                    timestamp: Date.now(),
+                    user: userName
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Attention Score:', data.attention_score);
+
+                // Update attention indicator
+                const scoreElement = document.getElementById('attentionScore');
+                const score = (data.attention_score * 100).toFixed(0);
+                scoreElement.textContent = score + '%';
+
+                // Color code based on attention level
+                if (data.attention_score >= 0.7) {
+                    scoreElement.style.color = '#4CAF50'; // Green - Good
+                } else if (data.attention_score >= 0.4) {
+                    scoreElement.style.color = '#FFC107'; // Yellow - Moderate
+                } else {
+                    scoreElement.style.color = '#F44336'; // Red - Low
+                }
+            })
+            .catch(error => {
+                console.error('Error sending frame:', error);
+            });
+        }
+
+        function showError(message) {
+            console.error('Error:', message);
+            document.getElementById('loadingScreen').style.display = 'none';
+            document.getElementById('errorScreen').style.display = 'flex';
+            document.getElementById('errorMessage').textContent = message;
+        }
+    </script>
+</body>
+</html>

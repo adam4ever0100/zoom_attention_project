@@ -137,3 +137,199 @@ Timestamp,Username,Score,Yaw,Pitch,Gaze Offset,Status
 2025-11-12 10:32:17,student1,0.865,-7.49,-0.02,0.05,Attentive
 2025-11-12 10:32:18,student1,0.868,-4.23,-0.75,0.065,Attentive
 2025-11-12 10:32:19,student1,0.826,-1.07,-2.97,0.099,Attentive
+2025-11-12 18:20:33,student1,0.547,1.47,-8.08,0.265,Partially Attentive
+2025-11-12 18:20:34,student1,0.0,0,0,0,No face detected
+2025-11-12 18:20:35,student1,0.855,1.95,-0.34,0.1,Attentive
+2025-11-12 18:20:36,student1,0.699,2.75,-5.37,0.161,Partially Attentive
+2025-11-12 18:20:37,student1,0.425,4.63,-11.27,0.3,Partially Attentive
+2025-11-12 18:20:38,student1,0.617,7.61,-12.82,0.096,Partially Attentive
+2025-11-12 18:20:39,student1,0.491,4.58,-13.89,0.212,Partially Attentive
+2025-11-12 18:20:40,student1,0.531,2.4,-15.53,0.177,Partially Attentive
+2025-11-12 18:20:41,student1,0.458,-2.76,-17.56,0.209,Partially Attentive
+2025-11-12 18:20:42,student1,0.295,-0.46,-21.71,0.582,Distracted
+2025-11-12 18:20:43,student1,0.256,-4.42,-31.03,1.356,Distracted
+2025-11-12 18:20:44,student1,0.48,-7.13,-23.44,0.124,Partially Attentive
+2025-11-12 18:20:45,student1,0.589,-2.93,-18.07,0.092,Partially Attentive
+2025-11-12 18:20:46,student1,0.528,-0.43,-19.53,0.145,Partially Attentive
+2025-11-12 18:20:47,student1,0.615,-0.0,-6.46,0.24,Partially Attentive
+2025-11-12 18:20:48,student1,0.868,0.21,1.04,0.095,Attentive
+2025-11-12 18:20:49,student1,0.833,0.52,4.87,0.074,Attentive
+2025-11-12 18:20:50,student1,0.814,0.47,6.96,0.064,Attentive
+2025-11-12 18:20:51,student1,0.847,0.52,6.94,0.036,Attentive
+2025-11-12 18:20:52,student1,0.782,0.42,7.72,0.082,Attentive
+2025-11-12 18:20:53,student1,0.839,0.07,6.89,0.047,Attentive
+2025-11-12 18:20:54,student1,0.553,-53.01,-0.34,0.118,Partially Attentive
+2025-11-12 18:20:55,student1,0.0,0,0,0,No face detected
+2025-11-12 18:20:56,student1,0.0,0,0,0,No face detected
+2025-11-12 18:20:57,student1,0.0,0,0,0,No face detected
+2025-11-12 18:20:58,student1,0.0,0,0,0,No face detected
+2025-11-12 18:20:59,student1,0.664,-36.59,-2.2,0.003,Partially Attentive
+2025-11-12 18:21:00,student1,0.56,-25.45,-5.49,0.086,Partially Attentive
+2025-11-12 18:21:01,student1,0.717,-19.08,-4.78,0.017,Attentive
+2025-11-12 18:21:02,student1,0.787,-14.98,-3.42,0.01,Attentive
+2025-11-12 18:21:04,student1,0.38,-7.88,-10.67,0.317,Distracted
+2025-11-12 18:21:06,student1,0.422,-4.05,-15.21,0.258,Partially Attentive
+2025-11-12 18:21:08,student1,0.425,-0.75,-19.22,0.232,Partially Attentive
+2025-11-12 18:21:10,student1,0.0,-52.9,-32.99,1.614,Distracted
+2025-11-12 18:21:12,student1,0.0,-35.25,-33.79,0.388,Distracted
+2025-11-12 18:21:14,student1,0.054,-24.62,-34.48,0.374,Distracted
+2025-11-12 18:21:16,student1,0.115,-18.53,-35.5,0.404,Distracted
+2025-11-12 18:21:18,student1,0.088,-21.22,-24.85,0.858,Distracted
+2025-11-12 18:21:20,student1,0.585,-14.96,-14.18,0.044,Partially Attentive
+2025-11-12 18:21:22,student1,0.721,-7.63,-8.53,0.063,Attentive
+2025-11-12 18:21:24,student1,0.642,-4.81,-8.38,0.154,Partially Attentive
+2025-11-12 18:21:26,student1,0.793,-3.5,-5.74,0.072,Attentive
+2025-11-12 18:21:28,student1,0.838,-2.41,-7.78,0.018,Attentive
+2025-11-12 18:21:30,student1,0.0,0,0,0,No face detected
+2025-11-12 18:21:32,student1,0.717,-1.32,-0.53,0.218,Attentive
+2025-11-12 18:21:34,student1,0.714,0.48,2.94,0.198,Attentive
+2025-11-12 18:21:36,student1,0.0,0,0,0,No face detected
+2025-11-12 18:21:38,student1,0.0,51.87,-20.95,4.789,Distracted
+2025-11-12 18:21:40,student1,0.0,0,0,0,No face detected
+2025-11-12 18:21:42,student1,0.134,-16.64,-36.78,2.997,Distracted
+2025-11-12 18:21:44,student1,0.0,0,0,0,No face detected
+2025-11-12 18:21:45,student1,0.368,-11.14,-30.39,0.184,Distracted
+2025-11-12 18:21:46,student1,0.466,-7.31,-25.98,0.134,Partially Attentive
+2025-11-12 18:21:47,student1,0.346,-4.4,-23.75,0.259,Distracted
+2025-11-12 18:21:48,student1,0.663,-2.4,-17.75,0.039,Partially Attentive
+2025-11-12 18:21:49,student1,0.0,0,0,0,No face detected
+2025-11-12 18:21:50,student1,0.295,-0.49,-20.27,0.73,Distracted
+2025-11-12 18:21:51,student1,0.766,-0.71,-10.82,0.054,Attentive
+2025-11-12 18:21:52,student1,0.834,-0.12,-8.57,0.03,Attentive
+2025-11-12 18:21:53,student1,0.776,0.32,-8.34,0.08,Attentive
+2025-11-12 18:21:54,student1,0.673,-0.14,-10.8,0.136,Partially Attentive
+2025-11-12 18:21:55,student1,0.0,0,0,0,No face detected
+2025-11-19 11:00:54,student1,0.802,1.06,-11.42,0.014,Attentive
+2025-11-19 11:00:55,student1,0.6,1.96,-19.15,0.077,Partially Attentive
+2025-11-19 11:00:56,student1,0.529,-0.31,-4.56,0.438,Partially Attentive
+2025-11-19 11:00:57,student1,0.0,0,0,0,No face detected
+2025-11-19 11:00:58,student1,0.897,0.21,-5.63,0.014,Attentive
+2025-11-19 11:00:59,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:00,student1,0.748,1.56,-0.51,0.191,Attentive
+2025-11-19 11:01:01,student1,0.636,2.8,3.41,0.237,Partially Attentive
+2025-11-19 11:01:02,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:03,student1,0.639,-48.54,-1.86,0.027,Partially Attentive
+2025-11-19 11:01:04,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:05,student1,0.408,-34.93,-8.86,0.133,Partially Attentive
+2025-11-19 11:01:06,student1,0.531,-25.51,-9.71,0.057,Partially Attentive
+2025-11-19 11:01:07,student1,0.596,-18.86,-13.97,0.005,Partially Attentive
+2025-11-19 11:01:08,student1,0.59,-14.07,-16.6,0.017,Partially Attentive
+2025-11-19 11:01:09,student1,0.219,-61.98,-5.38,1.443,Distracted
+2025-11-19 11:01:10,student1,0.275,8.94,15.7,1.609,Distracted
+2025-11-19 11:01:11,student1,0.0,59.27,29.27,0.97,Distracted
+2025-11-19 11:01:12,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:13,student1,0.165,41.95,8.99,0.35,Distracted
+2025-11-19 11:01:14,student1,0.471,29.23,11.66,0.051,Partially Attentive
+2025-11-19 11:01:15,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:16,student1,0.725,22.58,-0.32,0.037,Attentive
+2025-11-19 11:01:17,student1,0.603,17.39,-11.41,0.043,Partially Attentive
+2025-11-19 11:01:19,student1,0.47,13.51,-20.0,0.079,Partially Attentive
+2025-11-19 11:01:21,student1,0.562,10.47,-26.8,0.028,Partially Attentive
+2025-11-19 11:01:23,student1,0.373,8.2,-31.04,0.204,Distracted
+2025-11-19 11:01:25,student1,0.518,6.47,-34.54,0.098,Partially Attentive
+2025-11-19 11:01:27,student1,0.557,5.37,-36.96,0.074,Partially Attentive
+2025-11-19 11:01:29,student1,0.582,4.32,-39.46,0.063,Partially Attentive
+2025-11-19 11:01:31,student1,0.559,2.03,-41.36,0.101,Partially Attentive
+2025-11-19 11:01:33,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:35,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:37,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:39,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:41,student1,0.018,54.7,-35.86,0.318,Distracted
+2025-11-19 11:01:43,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:45,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:47,student1,0.0,0,0,0,No face detected
+2025-11-19 11:01:49,student1,0.147,91.2,-32.5,0.211,Distracted
+2025-11-19 11:01:51,student1,0.0,117.06,-29.81,0.36,Distracted
+2025-11-19 11:01:53,student1,0.255,134.99,-27.7,0.121,Distracted
+2025-11-19 11:01:55,student1,0.263,89.38,-39.85,0.114,Distracted
+2025-11-19 11:01:57,student1,0.083,112.68,-34.99,0.265,Distracted
+2025-11-19 11:01:59,student1,0.0,0,0,0,No face detected
+2025-11-19 11:02:01,student1,0.346,76.22,-17.14,0.08,Distracted
+2025-11-19 11:02:03,student1,0.0,0,0,0,No face detected
+2025-11-19 11:02:05,student1,0.387,53.27,-19.27,0.02,Distracted
+2025-11-19 11:02:07,student1,0.389,37.07,-21.97,0.009,Distracted
+2025-11-19 11:02:09,student1,0.411,25.6,-24.27,0.028,Partially Attentive
+2025-11-19 11:02:10,student1,0.0,0,0,0,No face detected
+2025-11-19 11:02:11,student1,0.467,18.27,-28.73,0.042,Partially Attentive
+2025-11-19 11:02:12,student1,0.526,12.97,-32.51,0.037,Partially Attentive
+2025-11-19 11:02:13,student1,0.609,8.02,-33.97,0.009,Partially Attentive
+2025-11-19 11:02:14,student1,0.539,4.94,-35.82,0.093,Partially Attentive
+2025-11-19 11:02:15,student1,0.0,0,0,0,No face detected
+2025-11-19 11:02:16,student1,0.269,9.16,-37.6,0.282,Distracted
+2025-11-19 11:02:17,student1,0.258,59.59,-30.85,0.119,Distracted
+2025-11-19 11:02:18,student1,0.347,48.04,-33.97,0.044,Distracted
+2025-11-19 11:02:19,student1,0.218,39.95,-36.67,0.151,Distracted
+2025-11-19 11:02:20,student1,0.302,34.06,-37.77,0.082,Distracted
+2025-11-19 11:02:21,student1,0.082,29.47,-38.88,0.269,Distracted
+2025-11-19 11:02:22,student1,0.181,26.1,-38.53,0.215,Distracted
+2025-11-19 11:02:23,student1,0.095,23.47,-38.66,0.309,Distracted
+2025-11-19 11:02:24,student1,0.212,20.99,-37.81,0.232,Distracted
+2025-11-19 11:02:25,student1,0.226,19.71,-38.06,0.231,Distracted
+2025-11-19 11:02:26,student1,0.39,19.16,-39.15,0.099,Distracted
+2025-11-19 11:02:27,student1,0.0,0,0,0,No face detected
+2025-11-19 11:02:28,student1,0.0,0,0,0,No face detected
+2025-11-19 11:02:29,student1,0.597,11.19,-14.89,0.057,Partially Attentive
+2025-11-19 11:02:30,student1,0.201,59.94,-6.58,0.565,Distracted
+2025-11-19 11:02:31,student1,0.0,0,0,0,No face detected
+2025-11-19 11:02:32,student1,0.423,41.7,-9.34,0.114,Partially Attentive
+2025-11-19 11:02:33,student1,0.504,28.37,-6.72,0.093,Partially Attentive
+2025-11-19 11:02:34,student1,0.75,18.21,-1.52,0.037,Attentive
+2025-11-19 11:02:35,student1,0.828,11.0,2.89,0.016,Attentive
+2025-11-19 11:02:37,student1,0.725,7.51,3.29,0.125,Attentive
+2025-11-19 11:02:39,student1,0.783,2.07,5.74,0.091,Attentive
+2025-11-19 11:02:41,student1,0.706,-0.89,7.55,0.143,Attentive
+2025-11-19 11:02:43,student1,0.916,-1.53,4.57,0.0,Attentive
+2025-11-19 11:02:44,student1,0.84,-1.96,4.44,0.061,Attentive
+2025-11-19 11:02:45,student1,0.903,-2.21,3.59,0.017,Attentive
+2025-11-21 19:45:03,student1,0.69,-0.86,6.01,0.176,Partially Attentive
+2025-11-21 19:45:04,student1,0.656,-1.86,9.54,0.152,Partially Attentive
+2025-11-21 19:45:05,student1,0.727,-4.77,7.16,0.099,Attentive
+2025-11-21 19:45:06,student1,0.0,0,0,0,No face detected
+2025-11-21 19:45:07,student1,0.547,-8.09,12.6,0.153,Partially Attentive
+2025-11-21 19:45:08,student1,0.0,0,0,0,No face detected
+2025-11-21 19:45:09,student1,0.626,-16.4,6.03,0.1,Partially Attentive
+2025-11-21 19:45:10,student1,0.43,-22.19,1.27,0.274,Partially Attentive
+2025-11-21 19:45:11,student1,0.48,-26.21,-1.52,0.196,Partially Attentive
+2025-11-21 19:45:12,student1,0.0,0,0,0,No face detected
+2025-11-21 19:45:13,student1,0.179,-25.58,11.03,0.38,Distracted
+2025-11-21 19:45:14,student1,0.0,33.39,23.76,0.898,Distracted
+2025-11-21 19:45:15,student1,0.228,18.12,26.36,0.242,Distracted
+2025-11-21 19:45:16,student1,0.304,9.3,28.0,0.253,Distracted
+2025-11-21 19:45:18,student1,0.438,2.76,28.32,0.195,Partially Attentive
+2025-11-21 19:45:20,student1,0.446,-1.91,29.67,0.195,Partially Attentive
+2025-11-21 19:45:22,student1,0.322,-0.06,18.52,0.742,Distracted
+2025-11-21 19:45:24,student1,0.231,-6.92,26.82,0.354,Distracted
+2025-11-21 19:45:26,student1,0.394,-9.5,24.93,0.176,Distracted
+2025-11-21 19:45:27,student1,0.379,-10.56,26.65,0.18,Distracted
+2025-11-21 19:45:28,student1,0.363,-11.64,28.19,0.184,Distracted
+2025-11-21 19:45:29,student1,0.202,-9.76,31.63,0.342,Distracted
+2025-11-21 19:45:31,student1,0.247,-10.82,33.07,0.288,Distracted
+2025-11-21 19:45:33,student1,0.0,43.5,21.72,0.841,Distracted
+2025-11-21 19:45:35,student1,0.264,75.97,2.43,1.263,Distracted
+2025-11-21 19:45:37,student1,0.081,49.61,14.61,0.545,Distracted
+2025-11-21 19:45:38,student1,0.0,32.26,23.6,0.417,Distracted
+2025-11-21 19:45:39,student1,0.241,74.19,3.92,2.512,Distracted
+2025-11-21 19:45:40,student1,0.291,105.02,0.62,0.808,Distracted
+2025-11-21 19:45:41,student1,0.064,124.39,15.76,0.84,Distracted
+2025-11-21 19:45:42,student1,0.182,81.48,21.5,0.182,Distracted
+2025-11-21 19:45:43,student1,0.351,55.05,19.89,0.042,Distracted
+2025-11-21 19:45:44,student1,0.0,0,0,0,No face detected
+2025-11-21 19:45:45,student1,0.026,40.23,22.93,0.312,Distracted
+2025-11-21 19:45:46,student1,0.0,0,0,0,No face detected
+2025-11-21 19:45:47,student1,0.0,77.78,30.62,0.491,Distracted
+2025-11-21 19:45:48,student1,0.0,53.78,32.77,0.682,Distracted
+2025-11-21 19:45:49,student1,0.0,35.96,32.57,0.36,Distracted
+2025-11-21 19:45:50,student1,0.065,-28.0,16.98,0.604,Distracted
+2025-11-21 19:45:51,student1,0.004,29.6,27.45,0.437,Distracted
+2025-11-21 19:45:52,student1,0.385,19.23,28.43,0.102,Distracted
+2025-11-21 19:45:53,student1,0.294,11.8,31.22,0.24,Distracted
+2025-11-21 19:45:54,student1,0.0,58.41,37.08,0.517,Distracted
+2025-11-21 19:45:55,student1,0.0,0,0,0,No face detected
+2025-11-21 19:45:56,student1,0.0,33.78,36.02,0.453,Distracted
+2025-11-21 19:45:57,student1,0.508,-1.17,5.38,0.548,Partially Attentive
+2025-11-21 19:45:58,student1,0.034,50.24,17.72,0.538,Distracted
+2025-11-21 19:45:59,student1,0.108,34.46,18.32,0.264,Distracted
+2025-11-21 19:46:00,student1,0.059,24.43,19.77,0.347,Distracted
+2025-11-21 19:46:01,student1,0.345,17.61,16.93,0.187,Distracted
+2025-11-21 19:46:02,student1,0.094,64.51,13.73,0.819,Distracted
+2025-11-21 19:46:03,student1,0.122,43.57,16.55,0.275,Distracted

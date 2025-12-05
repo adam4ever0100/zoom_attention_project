@@ -11,11 +11,16 @@ from collections import defaultdict
 from io import StringIO
 from attention_calculator import AttentionCalculator
 from utils import log_attention, get_attention_summary, export_report
+from zoom_routes import zoom_bp
 
 # ==================== Configuration ====================
+# Create Flask app FIRST
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'your-secret-key-change-in-production'
 socketio = SocketIO(app, cors_allowed_origins="*", async_mode='threading')
+
+# Register Zoom blueprint AFTER creating app
+app.register_blueprint(zoom_bp)
 
 users = {
     'teacher': {'password': 'teacher123', 'role': 'teacher'},
